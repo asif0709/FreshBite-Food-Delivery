@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>My Orders | FreshBite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html"><span class="brand-mark">f</span> freshbite<span class="brand-dot">.</span></a>
+    <nav><a href="./index.html#menu">Menu</a><a href="./orders.html" aria-current="page">My Orders</a></nav>
+    <a class="cart-button orders-back-link" href="./index.html#menu">Order food</a>
+  </header>
+  <main class="orders-page">
+    <span class="eyebrow">YOUR FRESHBITE ACTIVITY</span>
+    <h1>My orders</h1>
+    <p class="orders-intro">A record of demo orders placed in this browser.</p>
+    <div id="ordersList" class="orders-list" aria-live="polite"></div>
+  </main>
+  <footer>
+    <a class="brand" href="./index.html"><span class="brand-mark">f</span> freshbite<span class="brand-dot">.</span></a>
+    <p>Made with care. Served with flavour.</p>
+    <small>© 2026 FreshBite Food Delivery</small>
+  </footer>
+  <script src="./orders.js"></script>
+</body>
+</html>
