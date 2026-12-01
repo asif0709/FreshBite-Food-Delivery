@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>FreshBite | Food Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">f</span> freshbite<span class="brand-dot">.</span></a>
+    <nav><a href="#menu">Menu</a><a href="#how">How it works</a></nav>
+    <button class="cart-button" id="openCart" aria-label="Open cart">Cart <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> FRESH FOOD, DELIVERED</span>
+        <h1>Good food.<br><em>Good mood.</em></h1>
+        <p>Discover your next favourite meal. Freshly prepared and delivered right to your door.</p>
+        <a class="primary-link" href="#menu">Explore menu <span>↗</span></a>
+        <div class="hero-note"><span class="note-icon">✦</span><span><strong>Made fresh, every order</strong><small>Simple ingredients. Big flavour.</small></span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image"></div>
+        <div class="floating-tag"><span>★ 4.9</span><small>Customer favourite</small></div>
+        <div class="hero-sticker">GOOD<br>FOOD<br>CLUB</div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading">
+        <div><span class="eyebrow">WHAT ARE YOU CRAVING?</span><h2>Explore our menu</h2></div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search dishes..."></label>
+      </div>
+      <div class="filters" id="categoryFilters">
+        <button class="filter active" data-category="All">All items</button>
+        <button class="filter" data-category="Burgers">Burgers</button>
+        <button class="filter" data-category="Pizza">Pizza</button>
+        <button class="filter" data-category="Rice & Biryani">Rice & Biryani</button>
+        <button class="filter" data-category="Sides">Sides</button>
+        <button class="filter" data-category="Drinks">Drinks</button>
+      </div>
+      <div class="food-grid" id="foodGrid"><div class="loading">Loading today's menu…</div></div>
+    </section>
+
+    <section class="how-section" id="how">
+      <span class="eyebrow">A FEW SIMPLE STEPS</span><h2>Cravings made easy.</h2>
+      <div class="steps">
+        <article><span>01</span><h3>Pick your food</h3><p>Browse the menu and choose what you love.</p></article>
+        <article><span>02</span><h3>Place your order</h3><p>Add your details and confirm your order.</p></article>
+        <article><span>03</span><h3>Enjoy every bite</h3><p>We’ll get your order ready for delivery.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">f</span> freshbite<span class="brand-dot">.</span></a><p>Made with care. Served with flavour.</p><small>© 2026 FreshBite Food Delivery</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><div><span class="eyebrow">YOUR SELECTION</span><h2>Your cart</h2></div><button class="icon-button" id="closeCart" aria-label="Close cart">×</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty-state">Your cart is waiting for something delicious.</p></div>
+    <div class="cart-bottom"><div class="total-row"><span>Subtotal</span><strong id="cartTotal">₹0.00</strong></div><button class="checkout-button" id="checkoutButton">Continue to checkout <span>→</span></button></div>
+  </aside>
+
+  <dialog id="checkoutDialog" class="checkout-dialog">
+    <form id="checkoutForm">
+      <div class="dialog-head"><div><span class="eyebrow">ALMOST THERE</span><h2>Delivery details</h2></div><button type="button" class="icon-button" id="closeCheckout">×</button></div>
+      <label>Your name<input name="customerName" required maxlength="100" placeholder="Enter your name"></label>
+      <label>Phone number<input name="customerPhone" required inputmode="numeric" pattern="[0-9]{10,15}" placeholder="10–15 digit phone number"></label>
+      <label>Delivery address<textarea name="deliveryAddress" required maxlength="300" rows="3" placeholder="House number, street, area..."></textarea></label>
+      <div class="dialog-total"><span>Order total</span><strong id="checkoutTotal">₹0.00</strong></div>
+      <button class="checkout-button" type="submit">Place order <span>→</span></button>
+      <p class="form-message" id="checkoutMessage"></p>
+    </form>
+  </dialog>
+
+  <dialog id="successDialog" class="success-dialog">
+    <div class="success-mark">✓</div><span class="eyebrow">ORDER CONFIRMED</span><h2>Thanks for ordering!</h2>
+    <p id="successText">Your order has been placed.</p><button class="checkout-button" id="doneButton">Back to menu</button>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
