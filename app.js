@@ -3,7 +3,7 @@
 // 1. FOOD DATA
 // ========================================
 
-const foods = [
+const defaultFoods = [
   {
     id: 1,
     name: "Classic Cheese Burger",
@@ -70,6 +70,8 @@ const foods = [
   }
 ];
 
+// Customer menu uses admin-managed browser storage when available.
+const foods = JSON.parse(localStorage.getItem("freshbiteFoods") || "null") || defaultFoods;
 
 // ========================================
 // 2. APPLICATION STATE
